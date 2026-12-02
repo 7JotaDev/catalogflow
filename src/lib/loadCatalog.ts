@@ -5,6 +5,8 @@ import { parseCsv } from './csv'
 export interface Catalog {
   fileName: string
   delimiter: string
+  headers: string[]
+  rows: string[][]
   mapping: ColumnMapping
   products: Product[]
   /** Colunas da planilha que não reconhecemos e que ficam de fora. */
@@ -32,6 +34,8 @@ export function loadCatalog(text: string, fileName: string): Catalog {
   return {
     fileName,
     delimiter,
+    headers,
+    rows,
     mapping,
     products: toProducts(rows, mapping),
     ignoredColumns: unmappedHeaders(headers, mapping),
