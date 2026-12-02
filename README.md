@@ -4,7 +4,7 @@ Valide sua planilha de produtos antes de enviar para a loja virtual ou o marketp
 
 ![Tela do CatalogFlow mostrando a planilha de exemplo com os problemas destacados](docs/preview.png)
 
-**Demonstração:** _em breve no Netlify_
+**Demonstração:** https://catalogflow-raizdigital.netlify.app
 
 ## O problema
 
