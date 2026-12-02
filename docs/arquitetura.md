@@ -11,6 +11,9 @@ flowchart LR
   D --> E["toProducts<br/>lista de produtos"]
   E --> F["validateProducts<br/>regras de validação"]
   F --> G["ProductTable<br/>tabela na tela"]
+  G -- "edição" --> H["updateProduct<br/>lista nova de produtos"]
+  H --> F
+  G -- "Exportar CSV" --> I["toCsv e downloadCsv<br/>CSV corrigido"]
 ```
 
 ## Pastas
@@ -24,9 +27,12 @@ flowchart LR
 | `src/lib/loadCatalog.ts`      | Juntar as etapas acima e avisar sobre colunas faltando ou extras |
 | `src/lib/price.ts`            | Converter preço escrito por pessoas em centavos                  |
 | `src/lib/ean.ts`              | Conferir o dígito verificador de códigos de barras               |
+| `src/lib/edit.ts`             | Trocar o valor de uma célula sem alterar a lista original        |
+| `src/lib/export.ts`           | Montar o CSV corrigido com as colunas da planilha original       |
+| `src/lib/download.ts`         | Fazer o navegador baixar o arquivo                               |
 | `src/lib/validation/`         | Uma regra por arquivo e o `index.ts`, que roda todas             |
 | `src/components/`             | Peças da interface: área de upload, resumo e tabela              |
-| `src/App.tsx`                 | Estado da tela: arquivo carregado, problemas e filtro            |
+| `src/App.tsx`                 | Estado da tela: arquivo carregado, problemas, filtro e edição    |
 | `public/exemplo-produtos.csv` | Planilha fictícia usada na demonstração                          |
 
 ## Como funciona uma regra de validação
@@ -57,5 +63,6 @@ recebe a lista inteira.
 ## Por que a validação fica fora do componente
 
 Os problemas são calculados com `useMemo` a partir da lista de produtos. A tela não guarda
-os problemas: ela recalcula sempre que os produtos mudam. Assim, quando a edição de
-células existir, basta atualizar o produto que a validação acompanha sozinha.
+os problemas: ela recalcula sempre que os produtos mudam. Por isso a edição de células é
+simples: `updateProduct` devolve uma lista nova de produtos, e a validação acompanha
+sozinha.
