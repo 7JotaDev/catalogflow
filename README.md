@@ -14,7 +14,7 @@ aparece depois do envio. O CatalogFlow aponta esses problemas antes, linha por l
 
 ## Funcionalidades
 
-Versão 0.1, em construção:
+Versão 0.1:
 
 - [x] Importar CSV separado por vírgula, ponto e vírgula ou tabulação, mantendo os acentos
       de arquivos em UTF-8 e dos salvos pelo Excel (Windows-1252)
@@ -25,7 +25,8 @@ Versão 0.1, em construção:
 - [x] Mostrar os produtos numa tabela com os problemas destacados e filtrar só as linhas
       com problema
 - [x] Editar a célula na tabela e validar de novo
-- [x] Exportar o CSV corrigido
+- [x] Exportar o CSV corrigido, com as mesmas colunas e o mesmo separador da planilha
+      original, pronto para abrir no Excel
 
 ## Privacidade
 
@@ -66,18 +67,20 @@ O caminho completo, do arquivo até a tabela, está explicado em
 
 - **Tudo no navegador:** sem servidor, sem custo de hospedagem, e a planilha do lojista
   nunca sai do computador dele.
-- **Valores guardados como texto:** a validação decide o que é válido, e a exportação vai
-  devolver exatamente o que o usuário vê na tela.
+- **Valores guardados como texto:** a validação decide o que é válido, e a exportação
+  devolve exatamente o que o usuário vê na tela.
 - **Preço em centavos:** o preço é convertido para um número inteiro de centavos antes de
   ser validado, para evitar erros de arredondamento com decimais.
 - **Codificação do arquivo:** o arquivo é lido primeiro como UTF-8 e, se não for, como
   Windows-1252, que é o padrão do Excel no Brasil.
+- **Exportação fiel à planilha original:** colunas que o CatalogFlow não conhece continuam
+  no arquivo exportado, e o arquivo começa com a marca de UTF-8 (BOM) para o Excel mostrar
+  os acentos certos.
 - **Regras como funções puras:** cada regra recebe um produto e devolve uma lista de
   problemas. Isso deixa as regras fáceis de testar e de acrescentar.
 
 ## Próximos passos
 
-- Editar células e exportar o CSV corrigido (fecha a versão 0.1)
 - Ler arquivos Excel (XLSX)
 - Regras específicas por plataforma de venda
 - Visualização em cartões no celular
