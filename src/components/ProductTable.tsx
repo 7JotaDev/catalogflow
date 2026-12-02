@@ -9,9 +9,15 @@ interface ProductTableProps {
   products: Product[]
   fields: ProductField[]
   issuesByRow: Map<number, Issue[]>
+  onEdit: (row: number, field: ProductField, value: string) => void
 }
 
-export function ProductTable({ products, fields, issuesByRow }: ProductTableProps) {
+export function ProductTable({
+  products,
+  fields,
+  issuesByRow,
+  onEdit,
+}: ProductTableProps) {
   if (products.length === 0) {
     return (
       <p className="rounded-xl border border-stone-200 bg-white p-6 text-center text-stone-600">
@@ -60,11 +66,19 @@ export function ProductTable({ products, fields, issuesByRow }: ProductTableProp
                         hasIssue ? 'bg-red-100 font-medium text-red-900' : ''
                       }`}
                     >
-                      {value === '' ? (
-                        <span className="text-stone-400">vazio</span>
-                      ) : (
-                        value
-                      )}
+                      <input
+                        defaultValue={value}
+                        placeholder="vazio"
+                        aria-label={`${FIELD_LABELS[field]} da linha ${product.row}`}
+                        onBlur={(event) => {
+                          if (event.target.value !== value)
+                            onEdit(product.row, field, event.target.value)
+                        }}
+                        onKeyDown={(event) => {
+                          if (event.key === 'Enter') event.currentTarget.blur()
+                        }}
+                        className="w-full min-w-24 rounded bg-transparent px-1 py-0.5 outline-none focus:bg-white focus:ring-2 focus:ring-emerald-600"
+                      />
                     </td>
                   )
                 })}

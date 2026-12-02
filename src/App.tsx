@@ -5,7 +5,8 @@ import { UploadArea } from './components/UploadArea'
 import { decodeCsvBytes, readCsvFile } from './lib/file'
 import { CatalogError, loadCatalog, type Catalog } from './lib/loadCatalog'
 import { groupIssuesByRow, validateProducts } from './lib/validation'
-import { PRODUCT_FIELDS, REQUIRED_FIELDS } from './types/product'
+import { PRODUCT_FIELDS, REQUIRED_FIELDS, type ProductField } from './types/product'
+import { updateProduct } from './lib/edit'
 
 const EXAMPLE_FILE = 'exemplo-produtos.csv'
 
@@ -33,6 +34,14 @@ export default function App() {
         err instanceof CatalogError ? err.message : 'Não foi possível ler o arquivo.',
       )
     }
+  }
+
+  function handleEdit(row: number, field: ProductField, value: string) {
+    setCatalog((current) =>
+      current
+        ? { ...current, products: updateProduct(current.products, row, field, value) }
+        : current,
+    )
   }
 
   async function handleFile(file: File) {
@@ -99,6 +108,7 @@ export default function App() {
               products={visibleProducts}
               fields={fields}
               issuesByRow={issuesByRow}
+              onEdit={handleEdit}
             />
           </>
         ) : (
