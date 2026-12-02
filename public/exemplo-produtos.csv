@@ -1,0 +1,21 @@
+Nome;SKU;Preço;Estoque;Categoria;EAN;Descrição
+Caneca de cerâmica 300 ml;CAN-300;29,90;48;Cozinha;2000000000015;Caneca branca com alça
+Garrafa térmica 500 ml;GAR-500;79,90;20;Cozinha;2000000000022;Aço inox, mantém a temperatura por 12 horas
+Jogo de pratos rasos (6 unidades);PRA-006;119,00;12;Cozinha;2000000000039;Porcelana branca
+Pano de prato bordado;PAN-001;18,50;dez;Cozinha;2000000000046;100% algodão
+Camiseta básica algodão P;CAM-P;49,90;30;Vestuário;2000000000053;Malha 100% algodão, tamanho P
+Camiseta básica algodão M;CAM-M;49,90;25;Vestuário;2000000000060;Malha 100% algodão, tamanho M
+Camiseta básica algodão G;CAM-M;49,90;18;Vestuário;2000000000077;Malha 100% algodão, tamanho G
+Meia esportiva cano curto;MEI-003;;40;Vestuário;2000000000084;Kit com 3 pares
+Caderno universitário 10 matérias;CAD-010;32,90;60;Papelaria;2000000000091;200 folhas, capa dura
+Caneta esferográfica azul;CAN-AZU;2,50;300;Papelaria;2000000000108;Ponta média 1.0 mm
+Marca-texto amarelo;MAR-AMA;abc;150;Papelaria;2000000000114;Tinta à base de água
+;MOC-001;189,90;8;Casa;2000000000121;Mochila para notebook até 15 polegadas
+Luminária de mesa articulada;LUM-001;-15,00;10;Casa;2000000000138;Lâmpada LED inclusa
+Almofada decorativa 45x45;ALM-045;59,90;22;Casa;2000000000145;Capa removível com zíper
+Vela aromática lavanda;VEL-LAV;34,90;35;Casa;;Pote de vidro, 40 horas de queima
+Caneca de Cerâmica 300 ml;;31,90;15;Cozinha;2000000000152;Caneca azul com alça
+Organizador de gavetas;ORG-001;R$ 44,90;18;Casa;4,00638E+12;Conjunto com 6 peças
+Porta-retrato 10x15;POR-1015;27,00;14;Casa;20000004;Moldura de madeira natural
+Tapete de banheiro antiderrapante;TAP-001;39,90;0;Casa;2000000000169;Microfibra, 40x60 cm
+Kit utensílios de silicone;KIT-SIL;89,90;9;Cozinha;;5 peças com cabo de madeira
