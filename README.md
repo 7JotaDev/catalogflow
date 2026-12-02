@@ -24,8 +24,8 @@ Versão 0.1, em construção:
       repetidos
 - [x] Mostrar os produtos numa tabela com os problemas destacados e filtrar só as linhas
       com problema
-- [ ] Editar a célula na tabela e validar de novo
-- [ ] Exportar o CSV corrigido
+- [x] Editar a célula na tabela e validar de novo
+- [x] Exportar o CSV corrigido
 
 ## Privacidade
 
