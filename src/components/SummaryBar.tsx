@@ -10,8 +10,31 @@ interface SummaryBarProps {
   onReset: () => void
 }
 
-function plural(count: number, singular: string, pluralForm: string) {
-  return `${count} ${count === 1 ? singular : pluralForm}`
+interface StatProps {
+  label: string
+  value: number
+  tone?: 'default' | 'problem' | 'ok'
+}
+
+const TONES = {
+  default: 'text-terra',
+  problem: 'text-terracota-escuro',
+  ok: 'text-verde',
+}
+
+function Stat({ label, value, tone = 'default' }: StatProps) {
+  return (
+    <div className="px-4 py-3">
+      <dt className="text-xs font-semibold tracking-[0.1em] text-texto-2 uppercase">
+        {label}
+      </dt>
+      <dd
+        className={`mt-1 font-display text-3xl font-semibold tabular-nums ${TONES[tone]}`}
+      >
+        {value}
+      </dd>
+    </div>
+  )
 }
 
 export function SummaryBar({
@@ -23,49 +46,60 @@ export function SummaryBar({
   onReset,
 }: SummaryBarProps) {
   const total = catalog.products.length
+  const filterButton = (active: boolean) =>
+    `px-3 py-1.5 text-sm font-semibold transition-colors ${
+      active ? 'bg-terra text-areia' : 'text-terra hover:bg-areia'
+    }`
 
   return (
     <section className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-stone-200 bg-white p-4">
-        <div>
-          <p className="text-sm text-stone-600">{catalog.fileName}</p>
-          <p className="text-lg font-semibold">
-            {plural(total, 'produto', 'produtos')}
-            {' · '}
-            {issueCount === 0 ? (
-              <span className="text-emerald-700">nenhum problema encontrado</span>
-            ) : (
-              <span className="text-red-700">
-                {plural(rowsWithIssues, 'com problema', 'com problema')} (
-                {plural(issueCount, 'problema', 'problemas')})
-              </span>
-            )}
-          </p>
+      <div className="rounded-md border border-linha bg-papel">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-linha px-4 py-3">
+          <p className="font-mono text-sm text-texto-2">{catalog.fileName}</p>
+          <div className="flex flex-wrap items-center gap-3">
+            <div
+              role="group"
+              aria-label="Filtrar linhas"
+              className="flex overflow-hidden rounded-sm border border-terra/25"
+            >
+              <button
+                type="button"
+                aria-pressed={!onlyProblems}
+                onClick={() => onToggleOnlyProblems(false)}
+                className={filterButton(!onlyProblems)}
+              >
+                Todas as linhas
+              </button>
+              <button
+                type="button"
+                aria-pressed={onlyProblems}
+                onClick={() => onToggleOnlyProblems(true)}
+                className={filterButton(onlyProblems)}
+              >
+                Só com problema
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={onReset}
+              className="text-sm font-semibold text-terracota-escuro underline-offset-4 hover:underline"
+            >
+              Trocar arquivo
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <label className="flex cursor-pointer items-center gap-2 text-sm font-medium">
-            <input
-              type="checkbox"
-              checked={onlyProblems}
-              onChange={(event) => onToggleOnlyProblems(event.target.checked)}
-              className="size-4 accent-emerald-700"
-            />
-            Mostrar só linhas com problema
-          </label>
-          <button
-            type="button"
-            onClick={onReset}
-            className="rounded-lg border border-stone-300 px-3 py-2 text-sm font-semibold hover:bg-stone-100"
-          >
-            Trocar arquivo
-          </button>
-        </div>
+        <dl className="grid grid-cols-2 divide-linha sm:grid-cols-4 sm:divide-x">
+          <Stat label="Produtos" value={total} />
+          <Stat label="Com problema" value={rowsWithIssues} tone="problem" />
+          <Stat label="Problemas" value={issueCount} tone="problem" />
+          <Stat label="Sem problema" value={total - rowsWithIssues} tone="ok" />
+        </dl>
       </div>
 
       {catalog.missingRequired.length > 0 && (
-        <p className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          A planilha não tem coluna para:{' '}
+        <p className="rounded-sm border border-laranja/50 bg-laranja-claro px-4 py-3 text-sm">
+          A planilha não tem coluna para{' '}
           <strong>
             {catalog.missingRequired.map((field) => FIELD_LABELS[field]).join(', ')}
           </strong>
@@ -74,7 +108,7 @@ export function SummaryBar({
       )}
 
       {catalog.ignoredColumns.length > 0 && (
-        <p className="text-sm text-stone-600">
+        <p className="text-sm text-texto-2">
           Colunas não reconhecidas, deixadas de fora: {catalog.ignoredColumns.join(', ')}.
         </p>
       )}
