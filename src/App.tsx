@@ -8,6 +8,8 @@ import { CatalogError, loadCatalog, type Catalog } from './lib/loadCatalog'
 import { groupIssuesByRow, validateProducts } from './lib/validation'
 import { PRODUCT_FIELDS, REQUIRED_FIELDS, type ProductField } from './types/product'
 import { updateProduct } from './lib/edit'
+import { exportFileName, toCsv } from './lib/export'
+import { downloadCsv } from './lib/download'
 
 const EXAMPLE_FILE = 'exemplo-produtos.csv'
 
@@ -43,6 +45,12 @@ export default function App() {
         ? { ...current, products: updateProduct(current.products, row, field, value) }
         : current,
     )
+  }
+
+  function handleExport() {
+    if (catalog) {
+      downloadCsv(toCsv(catalog), exportFileName(catalog.fileName))
+    }
   }
 
   async function handleFile(file: File) {
@@ -112,6 +120,7 @@ export default function App() {
               onlyProblems={onlyProblems}
               onToggleOnlyProblems={setOnlyProblems}
               onReset={() => setCatalog(null)}
+              onExport={handleExport}
             />
             <ProductTable
               products={visibleProducts}

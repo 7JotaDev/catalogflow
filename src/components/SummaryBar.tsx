@@ -8,6 +8,7 @@ interface SummaryBarProps {
   onlyProblems: boolean
   onToggleOnlyProblems: (value: boolean) => void
   onReset: () => void
+  onExport: () => void
 }
 
 interface StatProps {
@@ -25,7 +26,7 @@ const TONES = {
 function Stat({ label, value, tone = 'default' }: StatProps) {
   return (
     <div className="px-4 py-3">
-      <dt className="text-xs font-semibold tracking-[0.1em] text-texto-2 uppercase">
+      <dt className="text-xs font-semibold tracking-widest text-texto-2 uppercase">
         {label}
       </dt>
       <dd
@@ -44,6 +45,7 @@ export function SummaryBar({
   onlyProblems,
   onToggleOnlyProblems,
   onReset,
+  onExport,
 }: SummaryBarProps) {
   const total = catalog.products.length
   const filterButton = (active: boolean) =>
@@ -81,6 +83,13 @@ export function SummaryBar({
             </div>
             <button
               type="button"
+              onClick={onExport}
+              className="rounded-sm bg-terracota-escuro px-4 py-1.5 text-sm font-semibold text-papel transition-colors hover:bg-terra"
+            >
+              Exportar CSV
+            </button>
+            <button
+              type="button"
               onClick={onReset}
               className="text-sm font-semibold text-terracota-escuro underline-offset-4 hover:underline"
             >
@@ -109,7 +118,8 @@ export function SummaryBar({
 
       {catalog.ignoredColumns.length > 0 && (
         <p className="text-sm text-texto-2">
-          Colunas não reconhecidas, deixadas de fora: {catalog.ignoredColumns.join(', ')}.
+          Colunas não reconhecidas (não são conferidas, mas continuam no CSV exportado):{' '}
+          {catalog.ignoredColumns.join(', ')}.
         </p>
       )}
     </section>
