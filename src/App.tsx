@@ -85,7 +85,7 @@ export default function App() {
   return (
     <div className="flex min-h-screen flex-col">
       <header className="bg-terra text-areia">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <div className="mx-auto flex max-w-[100rem] items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <p className="font-display text-xl font-semibold tracking-tight">
             CatalogFlow
             <span className="ml-3 hidden text-xs font-normal tracking-[0.14em] text-areia-escura uppercase sm:inline">
@@ -101,7 +101,7 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-8 sm:px-6 sm:py-12">
+      <main className="mx-auto w-full max-w-[100rem] flex-1 space-y-6 px-4 py-8 sm:px-6 sm:py-12">
         {error && (
           <p
             role="alert"
@@ -138,7 +138,7 @@ export default function App() {
       </main>
 
       <footer className="border-t border-linha">
-        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-6 text-sm text-texto-2 sm:px-6">
+        <div className="mx-auto flex max-w-[100rem] flex-wrap justify-between gap-2 px-4 py-6 text-sm text-texto-2 sm:px-6">
           <p>CatalogFlow é um projeto da Raiz Digital, feito em Salvador (BA).</p>
           <a
             href="https://raizdigital71.netlify.app"
