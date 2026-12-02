@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react'
+import { Intro } from './components/Intro'
 import { ProductTable } from './components/ProductTable'
 import { SummaryBar } from './components/SummaryBar'
 import { UploadArea } from './components/UploadArea'
@@ -74,21 +75,29 @@ export default function App() {
     : []
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6">
-      <header className="mb-8">
-        <h1 className="text-2xl font-bold tracking-tight">CatalogFlow</h1>
-        <p className="mt-1 max-w-2xl text-stone-600">
-          Confira sua planilha de produtos antes de enviar para a loja virtual ou o
-          marketplace. O arquivo é lido no seu navegador e não é enviado para nenhum
-          servidor.
-        </p>
+    <div className="flex min-h-screen flex-col">
+      <header className="bg-terra text-areia">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+          <p className="font-display text-xl font-semibold tracking-tight">
+            CatalogFlow
+            <span className="ml-3 hidden text-xs font-normal tracking-[0.14em] text-areia-escura uppercase sm:inline">
+              por Raiz Digital
+            </span>
+          </p>
+          <a
+            href="https://github.com/7JotaDev/catalogflow"
+            className="text-sm text-areia-escura underline-offset-4 hover:text-laranja hover:underline"
+          >
+            <span className="hidden sm:inline">Código no </span>GitHub
+          </a>
+        </div>
       </header>
 
-      <main className="space-y-4">
+      <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-4 py-8 sm:px-6 sm:py-12">
         {error && (
           <p
             role="alert"
-            className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-900"
+            className="rounded-sm border border-terracota/50 bg-terracota-claro px-4 py-3 text-sm text-erro"
           >
             {error}
           </p>
@@ -112,18 +121,23 @@ export default function App() {
             />
           </>
         ) : (
-          <UploadArea onFile={handleFile} onLoadExample={handleLoadExample} />
+          <div className="grid items-start gap-10 lg:grid-cols-[1.1fr_1fr]">
+            <Intro />
+            <UploadArea onFile={handleFile} onLoadExample={handleLoadExample} />
+          </div>
         )}
       </main>
 
-      <footer className="mt-12 text-sm text-stone-500">
-        Projeto de portfólio de João Abdon ·{' '}
-        <a
-          href="https://github.com/7JotaDev/catalogflow"
-          className="underline hover:text-stone-800"
-        >
-          código no GitHub
-        </a>
+      <footer className="border-t border-linha">
+        <div className="mx-auto flex max-w-7xl flex-wrap justify-between gap-2 px-4 py-6 text-sm text-texto-2 sm:px-6">
+          <p>CatalogFlow é um projeto da Raiz Digital, feito em Salvador (BA).</p>
+          <a
+            href="https://raizdigital71.netlify.app"
+            className="font-semibold text-terracota-escuro underline-offset-4 hover:underline"
+          >
+            raizdigital71.netlify.app
+          </a>
+        </div>
       </footer>
     </div>
   )

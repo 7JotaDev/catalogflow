@@ -1,10 +1,42 @@
 @import 'tailwindcss';
 
+/*
+ * Identidade visual da Raiz Digital.
+ * Cada cor vira uma classe do Tailwind: bg-terra, text-terracota-escuro, border-linha...
+ */
 @theme {
-  --font-sans:
-    system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'IBM Plex Sans Variable', system-ui, sans-serif;
+  --font-display: 'Sora Variable', 'IBM Plex Sans Variable', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Terra profunda */
+  --color-terra: #1c1209;
+  --color-terra-2: #2e1e0a;
+  /* Terracota (o tom escuro é o dos botões, com contraste AA para texto claro) */
+  --color-terracota: #c4501a;
+  --color-terracota-escuro: #a34116;
+  --color-terracota-claro: #f6ddd3;
+  --color-erro: #7a2512;
+  /* Areia / bege */
+  --color-areia: #e8dcc8;
+  --color-areia-clara: #f5efe4;
+  --color-areia-escura: #bfb299;
+  --color-papel: #fbf8f2;
+  --color-linha: #ddd0ba;
+  --color-texto-2: #6b5a45;
+  /* Verde natural */
+  --color-verde: #2d4a2d;
+  --color-verde-claro: #e4ebdd;
+  /* Laranja solar */
+  --color-laranja: #e8820c;
+  --color-laranja-claro: #fbefd9;
 }
 
 body {
-  @apply bg-stone-50 text-stone-900 antialiased;
+  @apply bg-areia-clara font-sans text-terra antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-laranja);
+  outline-offset: 2px;
 }
