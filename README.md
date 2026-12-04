@@ -4,7 +4,7 @@ Valide sua planilha de produtos antes de enviar para a loja virtual ou o marketp
 
 ![Tela do CatalogFlow mostrando a planilha de exemplo com os problemas destacados](docs/preview.png)
 
-**Demonstração:** https://catalogflow-7jotadev.netlify.app
+**Demonstração:** https://7jotadev.github.io/catalogflow/
 
 ## O problema
 
@@ -35,7 +35,7 @@ A planilha é lida no próprio navegador. Nenhum dado é enviado para servidor.
 ## Tecnologias
 
 React 19, TypeScript, Vite, Tailwind CSS, Papa Parse, Vitest, oxlint, Prettier,
-GitHub Actions e Netlify.
+GitHub Actions e GitHub Pages.
 
 ## Como rodar no seu computador
 
