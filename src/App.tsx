@@ -89,7 +89,7 @@ export default function App() {
           <p className="font-display text-xl font-semibold tracking-tight">
             CatalogFlow
             <span className="ml-3 hidden text-xs font-normal tracking-[0.14em] text-areia-escura uppercase sm:inline">
-              por Raiz Digital
+              por João Abdon
             </span>
           </p>
           <a
@@ -139,12 +139,12 @@ export default function App() {
 
       <footer className="border-t border-linha">
         <div className="mx-auto flex max-w-[100rem] flex-wrap justify-between gap-2 px-4 py-6 text-sm text-texto-2 sm:px-6">
-          <p>CatalogFlow é um projeto da Raiz Digital, feito em Salvador (BA).</p>
+          <p>CatalogFlow é um projeto de João Abdon, feito em Salvador (BA).</p>
           <a
-            href="https://raizdigital71.netlify.app"
+            href="https://7jotadev.github.io"
             className="font-semibold text-terracota-escuro underline-offset-4 hover:underline"
           >
-            raizdigital71.netlify.app
+            7jotadev.github.io
           </a>
         </div>
       </footer>

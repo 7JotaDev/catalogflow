@@ -4,7 +4,7 @@ Valide sua planilha de produtos antes de enviar para a loja virtual ou o marketp
 
 ![Tela do CatalogFlow mostrando a planilha de exemplo com os problemas destacados](docs/preview.png)
 
-**Demonstração:** https://catalogflow-raizdigital.netlify.app
+**Demonstração:** https://catalogflow-7jotadev.netlify.app
 
 ## O problema
 
@@ -88,7 +88,7 @@ O caminho completo, do arquivo até a tabela, está explicado em
 
 ## Autor
 
-João Abdon · Salvador, BA · [raizdigital71.netlify.app](https://raizdigital71.netlify.app)
+João Abdon · Salvador, BA · [7jotadev.github.io](https://7jotadev.github.io)
 
 ## English summary
 
