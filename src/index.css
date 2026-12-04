@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
- * Identidade visual da Raiz Digital.
+ * Paleta do CatalogFlow: terra, areia e terracota.
  * Cada cor vira uma classe do Tailwind: bg-terra, text-terracota-escuro, border-linha...
  */
 @theme {
